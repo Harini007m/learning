@@ -10,3 +10,11 @@ resource "aws_instance" "my_ec2" {
     Name = "Terraform-EC2"
   }
 }
+
+resource "aws_s3_bucket" "terraform_bucket" {
+  bucket = "harinim-terraform-bucket-2026" 
+
+  tags = {
+    Name = "Terraform-S3-Bucket"
+  }
+}
