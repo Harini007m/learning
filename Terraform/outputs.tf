@@ -17,3 +17,14 @@ output "instance_arn" {
   description = "The ARN of the EC2 instance"
   value       = aws_instance.my_ec2.arn
 }
+
+
+output "ebs_volume_id" {
+  description = "The unique ID of your virtual hard drive"
+  value       = aws_ebs_volume.my_ebs.id
+}
+
+output "ebs_volume_arn" {
+  description = "The ARN tracking string for this storage"
+  value       = aws_ebs_volume.my_ebs.arn
+}

@@ -11,10 +11,12 @@ resource "aws_instance" "my_ec2" {
   }
 }
 
-resource "aws_s3_bucket" "terraform_bucket" {
-  bucket = "harinim-terraform-bucket-2026" 
+resource "aws_ebs_volume" "my_ebs" {
+  availability_zone = var.ebs_zone
+  size              = var.ebs_size
+  type              = "gp3"
 
   tags = {
-    Name = "Terraform-S3-Bucket"
+    Name = "Terraform-EBS"
   }
 }
