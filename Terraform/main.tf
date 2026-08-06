@@ -12,11 +12,17 @@ resource "aws_instance" "my_ec2" {
 }
 
 resource "aws_ebs_volume" "my_ebs" {
-  availability_zone = var.ebs_zone
+  availability_zone = aws_instance.my_ec2.availability_zone
   size              = var.ebs_size
   type              = "gp3"
 
   tags = {
     Name = "Terraform-EBS"
   }
+}
+
+resource "aws_volume_attachment" "ebs_att" {
+  device_name = "/dev/sdh"
+  volume_id   = aws_ebs_volume.my_ebs.id
+  instance_id = aws_instance.my_ec2.id
 }
