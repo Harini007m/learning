@@ -1,11 +1,13 @@
 apiVersion: apps/v1
+
 kind: ReplicaSet
+
 metadata:
-  name: web-server-replicaset
+  name: web-rs
   labels:
-    app: web
+    env: dev
 spec:
-  replicas: 3
+  replicas: 5
   selector:
     matchLabels:
       app: web
